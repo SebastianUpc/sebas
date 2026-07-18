@@ -1,0 +1,143 @@
+/* ============ VARIABLES: cambia solo estos 3 colores por caso ============ */
+:root {
+  --color-principal: #c0392b;   /* rojo (Burger) — cambiar según el caso */
+  --color-oscuro: #2c3e50;
+  --color-claro: #f4f4f4;
+}
+
+/* ============ RESET básico ============ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* Contenedor centrado: se repite en todas las secciones */
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+img {
+  max-width: 100%;   /* imágenes nunca se desbordan = ayuda responsive */
+  display: block;
+}
+
+/* ============ HEADER ============ */
+.header {
+  background: var(--color-oscuro);
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+}
+.header__contenido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { color: #fff; }
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 20px;
+}
+.nav a:hover { color: var(--color-principal); }
+
+/* ============ HERO ============ */
+.hero {
+  background: var(--color-principal);
+  color: #fff;
+  text-align: center;
+  padding: 80px 0;
+}
+.hero p { margin: 15px 0; }
+
+/* Botón reutilizable */
+.boton {
+  display: inline-block;
+  background: var(--color-oscuro);
+  color: #fff;
+  padding: 12px 28px;
+  text-decoration: none;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+.boton:hover { opacity: 0.9; }
+
+/* ============ SECCIONES ============ */
+.seccion {
+  padding: 60px 0;
+  text-align: center;
+}
+.seccion--gris { background: var(--color-claro); }
+.seccion h2 { margin-bottom: 30px; }
+
+/* Grid de cards: se adapta solo (auto-fit) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+.card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+}
+.card img {
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+/* ============ FORMULARIO ============ */
+.formulario {
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: left;
+}
+.formulario label {
+  display: block;
+  margin: 12px 0 5px;
+  font-weight: bold;
+}
+.formulario input,
+.formulario textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+.formulario .boton { margin-top: 20px; width: 100%; }
+.mensaje { margin-top: 15px; font-weight: bold; }
+
+/* Clases que el JS activa según el resultado */
+.mensaje.exito { color: green; }
+.mensaje.error { color: red; }
+
+/* ============ FOOTER ============ */
+.footer {
+  background: var(--color-oscuro);
+  color: #fff;
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* ============ MEDIA QUERY: móvil (esto vale puntos) ============ */
+@media (max-width: 768px) {
+  .header__contenido {
+    flex-direction: column;   /* logo arriba, menú abajo */
+    gap: 10px;
+  }
+  .nav a { margin: 0 10px; }
+  .hero { padding: 50px 0; }
+  .hero h2 { font-size: 24px; }
+}
